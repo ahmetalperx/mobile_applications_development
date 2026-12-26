@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="920" height="280" rx="16" fill="#0F172A"/>
+  <text x="460" y="34" text-anchor="middle" fill="#F8FAFC" font-size="17" font-weight="700">Lab 05 MVVM Architecture &amp; Reactive Data Flow</text>
+
+  <!-- View Box -->
+  <rect x="30" y="64" width="240" height="184" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="150" y="90" text-anchor="middle" fill="#38BDF8" font-size="14" font-weight="700">VIEW (Jetpack Compose)</text>
+  <text x="46" y="116" fill="#E2E8F0" font-size="12">- MainScreen.kt</text>
+  <text x="46" y="136" fill="#E2E8F0" font-size="12">- StepCounterScreen.kt</text>
+  <text x="46" y="160" fill="#94A3B8" font-size="11">Observes StateFlow via</text>
+  <text x="46" y="176" fill="#94A3B8" font-size="11">collectAsState()</text>
+  <text x="46" y="200" fill="#94A3B8" font-size="11">Registers Accelerometer in</text>
+  <text x="46" y="216" fill="#94A3B8" font-size="11">DisposableEffect + triggers</text>
+  <text x="46" y="232" fill="#94A3B8" font-size="11">NotificationHelper</text>
+
+  <!-- Arrows View <-> ViewModel -->
+  <path d="M274 130 L330 130" stroke="#38BDF8" stroke-width="2"/>
+  <text x="302" y="122" text-anchor="middle" fill="#7DD3FC" font-size="10">Events</text>
+  <path d="M330 176 L274 176" stroke="#34D399" stroke-width="2"/>
+  <text x="302" y="192" text-anchor="middle" fill="#6EE7B7" font-size="10">StateFlow</text>
+
+  <!-- ViewModel Box -->
+  <rect x="334" y="64" width="252" height="184" rx="12" fill="#1E293B" stroke="#10B981" stroke-width="1.5"/>
+  <text x="460" y="90" text-anchor="middle" fill="#34D399" font-size="14" font-weight="700">VIEWMODEL</text>
+  <text x="350" y="116" fill="#E2E8F0" font-size="12">- MainViewModel.kt</text>
+  <text x="350" y="136" fill="#CBD5E1" font-size="11">  BMI math, coroutines,</text>
+  <text x="350" y="152" fill="#CBD5E1" font-size="11">  min/max analysis, Firestore</text>
+  <text x="350" y="178" fill="#E2E8F0" font-size="12">- StepViewModel.kt</text>
+  <text x="350" y="198" fill="#CBD5E1" font-size="11">  Peak step filter (&gt; 12f),</text>
+  <text x="350" y="214" fill="#CBD5E1" font-size="11">  50-step milestone SharedFlow</text>
+  <text x="350" y="232" fill="#CBD5E1" font-size="11">  + Firestore "Steps" write</text>
+
+  <!-- Arrows ViewModel <-> Model / Firebase -->
+  <path d="M590 130 L646 130" stroke="#FBBF24" stroke-width="2"/>
+  <text x="618" y="122" text-anchor="middle" fill="#FDE68A" font-size="10">Read/Write</text>
+  <path d="M646 176 L590 176" stroke="#A78BFA" stroke-width="2"/>
+  <text x="618" y="192" text-anchor="middle" fill="#DDD6FE" font-size="10">Models</text>
+
+  <!-- Model + Firebase Box -->
+  <rect x="650" y="64" width="240" height="184" rx="12" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="770" y="90" text-anchor="middle" fill="#FBBF24" font-size="14" font-weight="700">MODEL &amp; CLOUD FIRESTORE</text>
+  <text x="666" y="116" fill="#E2E8F0" font-size="12">- model/UserData.kt</text>
+  <text x="666" y="136" fill="#CBD5E1" font-size="11">  UserData(height, weight)</text>
+  <text x="666" y="154" fill="#CBD5E1" font-size="11">  StepRecord(steps)</text>
+  <text x="666" y="182" fill="#FDE68A" font-size="12">Firestore Collections:</text>
+  <text x="666" y="200" fill="#CBD5E1" font-size="11">- bmidata/main (heightCm, weightKg)</text>
+  <text x="666" y="218" fill="#CBD5E1" font-size="11">- BMI (History + Min/Max)</text>
+  <text x="666" y="236" fill="#CBD5E1" font-size="11">- Steps (Every +50 milestone)</text>
+</svg>
