@@ -1,0 +1,15 @@
+# Android Studio & Gradle
+**/build/
+**/.gradle/
+**/.idea/
+**/local.properties
+*.iml
+*.hprof
+
+# Firebase Secrets (add via Android Studio Firebase Assistant)
+**/google-services.json
+
+# macOS / Temp
+.DS_Store
+**/._*
+docs/drawables/
