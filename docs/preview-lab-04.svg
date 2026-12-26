@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 470" width="260" height="470" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect x="6" y="6" width="248" height="458" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="14" y="14" width="232" height="442" rx="22" fill="#F8FAFC"/>
+  <rect x="14" y="14" width="232" height="24" rx="10" fill="#E2E8F0"/>
+  <text x="28" y="30" fill="#334155" font-size="10" font-weight="600">9:30</text>
+  <circle cx="130" cy="26" r="5" fill="#475569"/>
+  <text x="220" y="30" text-anchor="end" fill="#334155" font-size="10">Lab 04</text>
+
+  <rect x="22" y="46" width="216" height="58" rx="12" fill="#1E293B" stroke="#38BDF8"/>
+  <circle cx="42" cy="75" r="11" fill="#0284C7"/>
+  <text x="42" y="79" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">i</text>
+  <text x="62" y="68" fill="#F8FAFC" font-size="10" font-weight="700">Step Milestone Reached!</text>
+  <text x="62" y="83" fill="#CBD5E1" font-size="9">Well done! You've taken more</text>
+  <text x="62" y="95" fill="#CBD5E1" font-size="9">than 50 steps!</text>
+
+  <text x="130" y="185" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="600">Step Counter Screen</text>
+  <text x="130" y="230" text-anchor="middle" fill="#6D28D9" font-size="30" font-weight="800">Steps: 52</text>
+  <rect x="30" y="250" width="200" height="44" rx="10" fill="#EDE9FE" stroke="#C4B5FD"/>
+  <text x="130" y="268" text-anchor="middle" fill="#4C1D95" font-size="9.5" font-weight="600">Saved 50 steps to Firestore</text>
+  <text x="130" y="283" text-anchor="middle" fill="#6D28D9" font-size="9">&amp; notified (Steps / milestone 50)</text>
+
+  <text x="130" y="325" text-anchor="middle" fill="#64748B" font-size="9.5">TYPE_ACCELEROMETER &gt; 12f</text>
+  <text x="130" y="340" text-anchor="middle" fill="#64748B" font-size="9.5">Registered via DisposableEffect(Unit)</text>
+
+  <rect x="108" y="406" width="126" height="30" rx="15" fill="#6650A4"/>
+  <text x="171" y="425" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Go to main screen</text>
+</svg>

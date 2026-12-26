@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 470" width="260" height="470" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect x="6" y="6" width="248" height="458" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="14" y="14" width="232" height="442" rx="22" fill="#F8FAFC"/>
+  <rect x="14" y="14" width="232" height="24" rx="10" fill="#E2E8F0"/>
+  <text x="28" y="30" fill="#334155" font-size="10" font-weight="600">9:30</text>
+  <circle cx="130" cy="26" r="5" fill="#475569"/>
+  <text x="220" y="30" text-anchor="end" fill="#047857" font-size="10" font-weight="700">Lab 05 MVVM</text>
+
+  <circle cx="46" cy="64" r="16" fill="#E3F2FD" stroke="#111827" stroke-width="1.5"/>
+  <text x="72" y="60" fill="#0F172A" font-size="12.5" font-weight="700">Hello, Miljenko</text>
+  <text x="72" y="74" fill="#64748B" font-size="9.5">BMI too high</text>
+  <text x="72" y="86" fill="#334155" font-size="8.5">Height: 191 cm | Weight: 92.0 kg | BMI: 25.2</text>
+
+  <rect x="24" y="100" width="212" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="34" y="120" fill="#0F172A" font-size="10">Height: 191 cm</text>
+  <rect x="24" y="138" width="212" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="34" y="158" fill="#0F172A" font-size="10">Weight: 92 kg</text>
+
+  <rect x="24" y="178" width="112" height="28" rx="14" fill="#047857"/>
+  <text x="80" y="196" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600">Save new weight</text>
+  <rect x="144" y="178" width="92" height="28" rx="14" fill="#0F766E"/>
+  <text x="190" y="196" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600">Analyze data</text>
+
+  <rect x="24" y="216" width="212" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="32" y="233" fill="#065F46" font-size="9" font-weight="700">Firestore Analytics (BMI collection):</text>
+  <text x="32" y="249" fill="#064E3B" font-size="8.5">Highest weight: 100.0 kg (BMI: 27.4)</text>
+  <text x="32" y="263" fill="#064E3B" font-size="8.5">Lowest weight: 88.0 kg (BMI: 24.1)</text>
+
+  <text x="24" y="294" fill="#0F172A" font-size="9.5" font-weight="600">New BMI: 25.2 - Progress: 39%</text>
+  <rect x="24" y="302" width="212" height="7" rx="3.5" fill="#CBD5E1"/>
+  <rect x="24" y="302" width="84" height="7" rx="3.5" fill="#047857"/>
+
+  <rect x="24" y="324" width="212" height="52" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="34" y="342" fill="#334155" font-size="9" font-weight="700">MainViewModel + StepViewModel</text>
+  <text x="34" y="357" fill="#475569" font-size="8.5">StateFlow + SharedFlow + NavHost</text>
+
+  <rect x="108" y="406" width="126" height="30" rx="15" fill="#6650A4"/>
+  <text x="171" y="425" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Go to step counter</text>
+</svg>
