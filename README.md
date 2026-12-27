@@ -14,7 +14,7 @@
 
 *Incremental Android laboratory portfolio (`lab-01` through `lab-05`) completed for the **Mobile Applications Development** (`DR2-06`) course at **FERIT (Faculty of Electrical Engineering, Computer Science and Information Technology Osijek)**. Starting from the single-screen `Predlozak_1` BMI template, each lab layers asynchronous Kotlin Coroutines, Cloud Firestore persistence, hardware accelerometer step detection, local system notifications, and a clean reactive **MVVM** architecture.*
 
-[Overview](#-overview) · [UI Previews](#-screen-previews-svg-wireframes) · [Lab-by-Lab Deep Dive](#-laboratory-exercises-lab-01--lab-05) · [Architecture](#-mvvm-architecture--data-flow-lab-05) · [Firestore Schema](#-firebase-cloud-firestore-schema) · [Permissions & Dependencies](#-permissions--dependencies) · [Local Assets Guide (PC)](#-adding-original-raster-assets--wrapper-from-your-pc) · [How to Run](#️-how-to-run-in-android-studio)
+[Overview](#-overview) · [UI Previews](#-screen-previews-svg-wireframes) · [Lab-by-Lab Deep Dive](#-laboratory-exercises-lab-01--lab-05) · [Architecture](#-mvvm-architecture--data-flow-lab-05) · [Firestore Schema](#-firebase-cloud-firestore-schema) · [Permissions & Dependencies](#-permissions--dependencies) · [How to Run](#️-how-to-run-in-android-studio)
 
 </div>
 
@@ -40,7 +40,7 @@ Rather than overwriting one codebase across sessions, each laboratory stage is p
 
 ## 📱 Screen Previews (SVG Wireframes)
 
-Because binary raster assets are replaced with vector drawables in GitHub text storage, the vector mockups below illustrate the rendered layout, interactive states, notification banner, and progress indicators across all five labs:
+The vector wireframes below illustrate the rendered layout, interactive states, notification banner, and progress indicators across all five labs alongside the complete Android resources (`fitness.jpg`, `profile_pic.png`, launcher mipmaps, and `gradle-wrapper.jar`) included in every lab folder:
 
 <table>
   <tr>
@@ -168,54 +168,10 @@ Start Firestore in **Test Mode** during course testing (`allow read, write: if r
 
 ---
 
-## 📂 Adding Original Raster Assets & Wrapper from Your PC
-
-To keep this GitHub repository purely text-native (`VectorDrawable` XML placeholders + SVG diagrams) without committing large binaries, `fitness.jpg` (`2.6 MB`), `profile_pic.png` (`46 KB`), `mipmap-*/*.webp`, and `gradle-wrapper.jar` were omitted from GitHub. Every `lab-01` – `lab-05` folder compiles cleanly as-is using the included [`fitness.xml`](./lab-01/app/src/main/res/drawable/fitness.xml), [`profile_pic.xml`](./lab-01/app/src/main/res/drawable/profile_pic.xml), and `mipmap-mdpi/ic_launcher*.xml` resources.
-
-If you want to restore the **exact course starter images and wrapper JAR** from your local `Predlozak_1` folder into a cloned copy of this repo on Windows:
-
-### 1. Exact Source -> Destination Path Mapping (Repeat for `lab-01` through `lab-05`)
-
-| What to Copy from Your `Predlozak_1` Folder | Exact Target Path Inside Each `lab-0X/` Folder | Important Note |
-| :--- | :--- | :--- |
-| `<Predlozak_1>\app\src\main\res\drawable\fitness.jpg` | `lab-0X\app\src\main\res\drawable\fitness.jpg` | **Delete `fitness.xml`** in that folder first (prevents AAPT duplicate resource error) |
-| `<Predlozak_1>\app\src\main\res\drawable\profile_pic.png` | `lab-0X\app\src\main\res\drawable\profile_pic.png` | **Delete `profile_pic.xml`** in that folder first (prevents AAPT duplicate resource error) |
-| `<Predlozak_1>\app\src\main\res\mipmap-mdpi\ic_launcher*.webp` | `lab-0X\app\src\main\res\mipmap-mdpi\` | **Delete `mipmap-mdpi\ic_launcher*.xml`** first |
-| `<Predlozak_1>\app\src\main\res\mipmap-{hdpi,xhdpi,xxhdpi,xxxhdpi}\*.webp` | `lab-0X\app\src\main\res\mipmap-{hdpi,xhdpi,xxhdpi,xxxhdpi}\` | Optional high-DPI launcher icons |
-| `<Predlozak_1>\gradle\wrapper\gradle-wrapper.jar` | `lab-0X\gradle\wrapper\gradle-wrapper.jar` | Only needed for CLI `./gradlew`; Android Studio downloads automatically |
-
-### 2. One-Shot Windows PowerShell Script
-
-Run this inside your cloned `mobile_applications_development` folder (adjust `$STARTER` to your local `Predlozak_1` path):
-
-```powershell
-$STARTER = "C:\path\to\Predlozak_1"
-$REPO    = Get-Location
-
-foreach ($lab in @("lab-01","lab-02","lab-03","lab-04","lab-05")) {
-    $res = "$REPO\$lab\app\src\main\res"
-
-    # 1. Remove text-only VectorDrawable placeholders to prevent duplicate resource errors
-    Remove-Item "$res\drawable\fitness.xml", "$res\drawable\profile_pic.xml" -ErrorAction SilentlyContinue
-    Remove-Item "$res\mipmap-mdpi\ic_launcher.xml", "$res\mipmap-mdpi\ic_launcher_round.xml" -ErrorAction SilentlyContinue
-
-    # 2. Copy original raster drawables, launcher mipmaps, and Gradle wrapper JAR
-    Copy-Item "$STARTER\app\src\main\res\drawable\fitness.jpg" "$res\drawable\" -Force
-    Copy-Item "$STARTER\app\src\main\res\drawable\profile_pic.png" "$res\drawable\" -Force
-    foreach ($dpi in @("mdpi","hdpi","xhdpi","xxhdpi","xxxhdpi")) {
-        New-Item -ItemType Directory -Force "$res\mipmap-$dpi" | Out-Null
-        Copy-Item "$STARTER\app\src\main\res\mipmap-$dpi\*.webp" "$res\mipmap-$dpi\" -Force
-    }
-    Copy-Item "$STARTER\gradle\wrapper\gradle-wrapper.jar" "$REPO\$lab\gradle\wrapper\" -Force
-}
-```
-
----
-
 ## ▶️ How to Run in Android Studio
 
 1. Clone this repository (`git clone https://github.com/ahmetalperx/mobile_applications_development.git`).
-2. Open **Android Studio** -> **Open** -> select any standalone folder (`lab-01` through `lab-05`). Wait for Gradle `9.4.1` sync to finish.
+2. Open **Android Studio** -> **Open** -> select any standalone folder (`lab-01` through `lab-05`). Every lab includes its complete drawables (`fitness.jpg`, `profile_pic.png`), launcher mipmaps, and `gradle-wrapper.jar` (`Gradle 9.4.1`). Wait for Gradle sync to finish.
 3. **Firebase Setup (`lab-03`, `lab-04`, `lab-05` only):**
    - Create a project in [Firebase Console](https://console.firebase.google.com) -> enable **Cloud Firestore** in test mode (Frankfurt / Europe region recommended).
    - *(Optional for `lab-03` initial read)* Create collection `bmidata` -> document `main` -> add fields `heightCm: 191` (`number`), `weightKg: 100` (`number`), `bmi: 27.4` (`number`).
